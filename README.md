@@ -1,6 +1,6 @@
 # Territory Online
 
-A private-room two-player nested tic-tac-toe game. The browser interface and authoritative Node.js server are included. No third-party JavaScript dependencies, database, API keys, or player accounts are required.
+A lobby and private-room two-player nested tic-tac-toe game. The browser interface and authoritative Node.js server are included. No third-party JavaScript dependencies, database, API keys, or player accounts are required.
 
 ## Publish on Render
 1. Extract the ZIP. Upload the contents of the `territory-online` folder to a new GitHub repository, keeping `public/`, `server.js`, `package.json`, and `render.yaml` at the repository root.
@@ -24,3 +24,15 @@ Install Node.js 20 or later. Open a terminal in the extracted directory, run `np
 
 ## V3 blinking fix
 Warning phase is maintained independently of the network and board redraws, alternating between full and 18% opacity every 550 ms. Both players see warnings on the oldest of three marks per mini-board and the oldest of three captured territories. Blinking is enabled by default; the Blinking button turns it off while retaining dashed warning borders. The game rules and server API are unchanged.
+
+## V4 — Lobby, chat and reconnection
+- Set a guest display name and choose Find players to make yourself visible to other available players. Search by display name and send a challenge. Invitations expire after 45 seconds; accepting opens a private match automatically for both players. Display names are not verified identities and need not be unique.
+- Match chat is shared only with the two room tokens. Messages are limited to 300 characters and rate-limited, with the latest 80 retained in memory. Mute hides chat locally. Chat is rendered as text, not HTML.
+- The server detects a missed heartbeat after approximately 8 seconds. A 60-second reconnect countdown follows, during which moves are paused. Reopen the same room URL in the same browser profile to resume. An explicit Leave match starts the grace window immediately. If the countdown expires, the other player wins by disconnection; if both deadlines have expired before adjudication, the match is drawn.
+- Guest lobby and chat are temporary, not permanent accounts, global messaging, rankings or friends lists. Presence depends on polling; inactive browser tabs, temporary network problems, or a sleeping hosting instance can affect detection. Reconnection requires the server to retain the room.
+- New charcoal, violet and amber interface with player cards, board-centric layout, move history and chat. Both blinking warnings remain intact.
+
+## Update your existing deployment
+Upload all contents of this folder to your existing GitHub repository, replacing the existing files and preserving the `public/` folder. Commit changes. Render will redeploy if automatic deployment is enabled. Otherwise manually deploy the latest commit. Refresh the site after deployment. Current rooms will reset.
+
+`npm test` runs the original rules and HTTP tests plus the new lobby/chat/presence integration tests. The new tests use shortened reconnect deadlines to exercise the logic quickly; production defaults are 8 seconds to detect disconnection and 60 seconds to reconnect. Browser automation could not access the local server under the available browser policy, so the redesigned interface still requires a live two-browser smoke test.
