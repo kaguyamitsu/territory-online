@@ -17,7 +17,7 @@ Install Node.js 20 or later. Open a terminal in the extracted directory, run `np
 - Two moves per turn in different outer boards and different inner rows AND columns.
 - Win a mini-board to capture it. A fourth capture clears the oldest territory before evaluating outer-board victory.
 - The oldest of three held territories blinks. Three active territories in a line win.
-- Drawn mini-boards are neutral and locked; skip the second move if no legal second move exists.
+- Each player can hold at most three marks per mini-board. Their oldest mark blinks once three are present. A fourth placement must use an empty cell and removes the oldest mark before testing for capture. Each board/player has an independent capture order. Uncaptured mini-boards no longer lock as draws. Skip the second move if no legal second move exists.
 - Room codes are randomly generated 16-character hexadecimal strings. Treat the invite URL as private. The first guest to join takes O. Player tokens are separately generated and stored in the browser, allowing reconnect on the same browser while the room exists.
 - The server validates moves and revisions, and the browser polls every 700 ms to synchronize. Rematches require both players' consent. Online undo is disabled. Leaving a room retains the player's seat so the same browser can rejoin.
 - Rooms are stored in memory, expire after 24 hours without activity, and are lost on server restart, redeploy, or free-host spin-down. This version is intended for casual matches using one server instance. A persistent database is necessary for durable sessions and multiple server instances. Free Render services may sleep after 15 minutes without incoming traffic and have usage limits; check current hosting terms before deploying.
