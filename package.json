@@ -1,11 +1,11 @@
 {
   "name": "territory-online",
-  "version": "4.0.0",
+  "version": "7.0.0",
   "private": true,
-  "description": "Territory Online with lobby, chat and reconnect grace period",
+  "description": "Territory Online with Classic and Decay modes, expiration counters, compact match UI and reconnect menu",
   "scripts": {
     "start": "node server.js",
-    "test": "node test.js && node test-multiplayer.js"
+    "test": "node test.js && node test-multiplayer.js && node test-v7.js"
   },
   "engines": {
     "node": ">=20"
